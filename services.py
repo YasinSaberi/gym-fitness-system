@@ -17,7 +17,7 @@ class GymFeeCalculator:
         MembershipTier.GOLD_VIP: 110.0
     }
 
-    LOCKER_RENTAL_ADDON = 15.0
+    LOCKER_RENTAL_ADDON = 20.0
     TOWEL_SERVICE_ADDON = 10.0
 
     @classmethod
