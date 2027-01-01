@@ -45,6 +45,23 @@ def test_frozen_member_cannot_book_class(spinning_class, active_gold_member):
     with pytest.raises(MembershipExpiredOrFrozenError):
         manager.book_class(active_gold_member.id, spinning_class.id)
 
+def test_expired_member_cannot_book_class(spinning_class):
+    """Member with past expiry_date must be blocked with MembershipExpiredOrFrozenError."""
+    from models import MemberProfile
+    expired_member = MemberProfile(
+        full_name="Expired Member",
+        email="expired@gym.com",
+        tier=MembershipTier.BASIC,
+        expiry_date=date.today() - timedelta(days=1),   # دیروز منقضی شده
+        is_frozen=False
+    )
+    manager = GymOperationsManager()
+    manager.register_member(expired_member)
+    manager.register_class(spinning_class)
+
+    with pytest.raises(MembershipExpiredOrFrozenError):
+        manager.book_class(expired_member.id, spinning_class.id)
+
 def test_late_cancellation_within_deadline_rejected(spinning_class, active_gold_member):
     manager = GymOperationsManager()
     manager.register_member(active_gold_member)

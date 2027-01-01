@@ -14,6 +14,8 @@ class ClassCategory(Enum):
     CROSSFIT = "crossfit"
     SPINNING = "spinning"
     PILATES = "pilates"
+    PILATES_REFORMER = "pilates_reformer" #add new enum
+
 
 @dataclass
 class MemberProfile:
