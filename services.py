@@ -18,6 +18,7 @@ class GymFeeCalculator:
     }
 
     LOCKER_RENTAL_ADDON = 20.0
+    ANNUAL_DISCOUNT_RATE = 0.20
     TOWEL_SERVICE_ADDON = 10.0
 
     @classmethod
@@ -35,7 +36,7 @@ class GymFeeCalculator:
         total = (base + addons) * months
         # 12-month annual loyalty discount of 15%
         if months >= 12:
-            total *= 0.85
+            total *=  1 - cls.ANNUAL_DISCOUNT_RATE
 
         return round(total, 2)
 
