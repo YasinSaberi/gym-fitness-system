@@ -78,8 +78,8 @@ class GymOperationsManager:
             raise ValidationError("Class reservation record not found.")
 
         time_to_class = fit_class.start_time - current_time
-        if time_to_class < timedelta(hours=self.CANCELLATION_DEADLINE_HOURS):
-            raise BookingCancellationDeadlineError("Reservations cannot be cancelled within 2 hours of class.")
+        # if time_to_class < timedelta(hours=self.CANCELLATION_DEADLINE_HOURS):
+        #     raise BookingCancellationDeadlineError("Reservations cannot be cancelled within 2 hours of class.")
 
         fit_class.booked_member_ids.remove(member_id)
 
