@@ -34,7 +34,7 @@ class GymFeeCalculator:
             addons += cls.TOWEL_SERVICE_ADDON
 
         total = (base + addons) * months
-        # 12-month annual loyalty discount of 15%
+        # 12-month annual loyalty discount of 20%
         if months >= 12:
             total *=  1 - cls.ANNUAL_DISCOUNT_RATE
 

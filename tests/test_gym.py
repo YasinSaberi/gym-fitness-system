@@ -9,7 +9,7 @@ from services import GymFeeCalculator, GymOperationsManager
 
 @pytest.mark.parametrize("tier,locker,towel,months,expected_total", [
     (MembershipTier.BASIC, False, False, 1, 40.0),
-    (MembershipTier.SILVER, True, False, 2, 180.0), # (70 + 15) * 2 = 170.0
+    (MembershipTier.SILVER, True, False, 2, 180.0), 
     (MembershipTier.BASIC, False, False, 12, 384.0),
     (MembershipTier.SILVER, True, False, 12, 864.0),])
 def test_subscription_fee_calculations(tier, locker, towel, months, expected_total):
